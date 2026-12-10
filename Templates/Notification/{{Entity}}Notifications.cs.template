@@ -1,0 +1,26 @@
+namespace Monolith.Application.Features.{{Feature}}.Notifications;
+
+/// <summary>Template keys are constants: the same key addresses the localized body in every language.</summary>
+public static class {{Entity}}NotificationKeys
+{
+    public const string Created = "{{entity}}.created";
+}
+
+public enum NotificationChannel
+{
+    Email = 1,
+    Sms = 2,
+    Push = 3
+}
+
+/// <summary>
+/// Channel-agnostic message. Rendering/localization happens at send time (Part 2 localization, jobs part delivery),
+/// so a queued message is not frozen to the language of whoever enqueued it.
+/// </summary>
+/// <param name="Culture">Target culture (e.g. "en", "ar"); null means resolve from the recipient's preference.</param>
+public sealed record NotificationMessage(
+    NotificationChannel Channel,
+    string Recipient,
+    string TemplateKey,
+    IReadOnlyDictionary<string, string> Parameters,
+    string? Culture = null);

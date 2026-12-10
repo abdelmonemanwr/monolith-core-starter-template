@@ -1,0 +1,19 @@
+using Monolith.Application.Abstractions.Messaging;
+using Monolith.Domain.Results;
+
+namespace Monolith.Application.Features.{{Feature}}.Queries.Get{{Entity}}ById;
+
+/// <summary>Explicit read model: queries never return Domain entities.</summary>
+public sealed record {{Entity}}Dto(Guid Id, string Name, DateTime CreatedAtUtc);
+
+public sealed record Get{{Entity}}ByIdQuery(Guid Id) : IQuery<{{Entity}}Dto>;
+
+public sealed class Get{{Entity}}ByIdQueryHandler : IQueryHandler<Get{{Entity}}ByIdQuery, {{Entity}}Dto>
+{
+    public Task<Result<{{Entity}}Dto>> HandleAsync(Get{{Entity}}ByIdQuery query, CancellationToken cancellationToken)
+    {
+        // Read side may bypass aggregates (projection/Dapper) for speed; it must stay side-effect free.
+        // Return the feature error instead of throwing: "not found" is an expected outcome.
+        return Task.FromResult(Result.Failure<{{Entity}}Dto>({{Entity}}Errors.NotFound(query.Id)));
+    }
+}

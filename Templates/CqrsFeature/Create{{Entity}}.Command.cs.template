@@ -1,0 +1,23 @@
+using Monolith.Application.Abstractions.Messaging;
+using Monolith.Application.Abstractions.Time;
+using Monolith.Domain.Results;
+
+namespace Monolith.Application.Features.{{Feature}}.Commands.Create{{Entity}};
+
+/// <summary>Commands change state and return as little as possible (usually the new id).</summary>
+public sealed record Create{{Entity}}Command(string Name) : ICommand<Guid>;
+
+public sealed class Create{{Entity}}CommandHandler(IDateTimeProvider clock)
+    : ICommandHandler<Create{{Entity}}Command, Guid>
+{
+    public Task<Result<Guid>> HandleAsync(Create{{Entity}}Command command, CancellationToken cancellationToken)
+    {
+        // 1. Validate/guard (validation pipeline arrives in a later part).
+        // 2. Build the aggregate via its factory/constructor; stamp with clock.UtcNow (never DateTime.UtcNow).
+        // 3. Persist through a repository/unit-of-work abstraction (added with the persistence part).
+        // 4. For payment/critical commands, require an Idempotency-Key (see the idempotency part).
+        var id = Guid.CreateVersion7();
+        _ = clock.UtcNow;
+        return Task.FromResult(Result.Success(id));
+    }
+}

@@ -1,0 +1,26 @@
+using Microsoft.AspNetCore.Mvc;
+using Monolith.Api.Constants;
+using Monolith.Api.Contracts.Requests;
+using Monolith.Api.Contracts.Responses;
+using Monolith.Application.Abstractions.Messaging;
+using Monolith.Application.Features.{{Feature}}.Commands.Create{{Entity}};
+using Monolith.Application.Features.{{Feature}}.Queries.Get{{Entity}}ById;
+
+namespace Monolith.Api.Controllers;
+
+// Add to ApiRoutes first:  public static class {{Feature}} { public const string Controller = Base + "/{{entity}}s"; }
+[Route(ApiRoutes.{{Feature}}.Controller)]
+public sealed class {{Entity}}Controller(
+    ICommandHandler<Create{{Entity}}Command, Guid> createHandler,
+    IQueryHandler<Get{{Entity}}ByIdQuery, {{Entity}}Dto> getByIdHandler) : ApiControllerBase
+{
+    [HttpPost]
+    [ProducesResponseType<ApiResponse<Guid>>(StatusCodes.Status200OK)]
+    public async Task<IActionResult> Create(Create{{Entity}}Request request, CancellationToken ct) =>
+        ToActionResult(await createHandler.HandleAsync(new Create{{Entity}}Command(request.Name), ct));
+
+    [HttpGet("{id:guid}")]
+    [ProducesResponseType<ApiResponse<{{Entity}}Dto>>(StatusCodes.Status200OK)]
+    public async Task<IActionResult> GetById(Guid id, CancellationToken ct) =>
+        ToActionResult(await getByIdHandler.HandleAsync(new Get{{Entity}}ByIdQuery(id), ct));
+}

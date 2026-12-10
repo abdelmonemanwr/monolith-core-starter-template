@@ -1,0 +1,4 @@
+namespace Monolith.Api.Contracts.Requests;
+
+/// <summary>Transport DTO: decoupled from the Application command so the wire contract can evolve independently.</summary>
+public sealed record Create{{Entity}}Request(string Name);

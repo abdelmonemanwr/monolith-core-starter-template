@@ -1,0 +1,12 @@
+using Monolith.Domain.Results;
+
+namespace Monolith.Application.Features.{{Feature}};
+
+/// <summary>Feature-specific errors. Codes are constants so clients and tests never depend on message text.</summary>
+public static class {{Entity}}Errors
+{
+    public const string NotFoundCode = "{{entity}}.not_found";
+
+    public static Error NotFound(Guid id) =>
+        Error.NotFound(NotFoundCode, $"{{Entity}} '{id}' was not found.");
+}

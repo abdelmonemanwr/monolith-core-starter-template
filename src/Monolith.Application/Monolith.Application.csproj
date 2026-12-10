@@ -1,0 +1,9 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <ItemGroup>
+    <ProjectReference Include="..\Monolith.Domain\Monolith.Domain.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <!-- Abstractions only: Application registers its handlers but never references a concrete container or vendor SDK. -->
+    <PackageReference Include="Microsoft.Extensions.DependencyInjection.Abstractions" />
+  </ItemGroup>
+</Project>
