@@ -4,7 +4,7 @@ namespace Monolith.Domain.Results;
 /// Outcome of an operation that can fail in an expected way. Expected failures (not found, conflict, validation)
 /// are values, not exceptions: they are part of the contract and exceptions are expensive and invisible in signatures.
 /// </summary>
-public class Result
+public class Result : IFailureFactory<Result>
 {
     protected Result(bool isSuccess, Error error)
     {
@@ -26,11 +26,13 @@ public class Result
     public static Result Failure(Error error) => new(false, error);
     public static Result<T> Success<T>(T value) => new(value, true, Error.None);
     public static Result<T> Failure<T>(Error error) => new(default, false, error);
+
+    static Result IFailureFactory<Result>.CreateFailure(Error error) => Failure(error);
 }
 
 /// <inheritdoc cref="Result"/>
 /// <typeparam name="T">Payload type, available only on success.</typeparam>
-public sealed class Result<T> : Result
+public sealed class Result<T> : Result, IFailureFactory<Result<T>>
 {
     private readonly T? _value;
 
@@ -43,4 +45,6 @@ public sealed class Result<T> : Result
 
     public static implicit operator Result<T>(T value) => Success(value);
     public static implicit operator Result<T>(Error error) => Failure<T>(error);
+
+    static Result<T> IFailureFactory<Result<T>>.CreateFailure(Error error) => Failure<T>(error);
 }

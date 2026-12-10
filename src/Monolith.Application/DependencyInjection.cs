@@ -1,6 +1,9 @@
 using System.Reflection;
 using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.DependencyInjection.Extensions;
 using Monolith.Application.Abstractions.Messaging;
+using Monolith.Application.Abstractions.Validation;
+using Monolith.Application.Common.Behaviors;
 
 namespace Monolith.Application;
 
@@ -14,27 +17,65 @@ public static class DependencyInjection
     ];
 
     /// <summary>
-    /// Registers every command/query handler in this assembly against the interface it implements, so adding a
-    /// feature never requires touching the composition root. Scoped lifetime: handlers commonly depend on a
-    /// per-request DbContext.
+    /// Pipeline order = registration order, first is outermost:
+    /// telemetry (times everything) -> logging -> validation -> [idempotency, Part 4 slots in here] -> handler.
     /// </summary>
+    private static readonly Type[] PipelineBehaviors =
+    [
+        typeof(TelemetryBehavior<,>),
+        typeof(LoggingBehavior<,>),
+        typeof(ValidationBehavior<,>)
+    ];
+
     public static IServiceCollection AddApplication(this IServiceCollection services)
     {
-        RegisterHandlers(services, typeof(DependencyInjection).Assembly);
-        return services;
+        foreach (var behavior in PipelineBehaviors)
+            services.AddScoped(typeof(IPipelineBehavior<,>), behavior);
+
+        return services.AddCqrsFromAssembly(typeof(DependencyInjection).Assembly);
     }
 
-    private static void RegisterHandlers(IServiceCollection services, Assembly assembly)
+    /// <summary>
+    /// Registers every handler (wrapped in the behavior pipeline) and every <see cref="IValidator{TRequest}"/> found in
+    /// <paramref name="assembly"/>, so adding a feature never touches the composition root. Scoped lifetime: handlers
+    /// commonly depend on a per-request DbContext. Public so tests (or extra modules) can scan their own assembly.
+    /// </summary>
+    public static IServiceCollection AddCqrsFromAssembly(this IServiceCollection services, Assembly assembly)
     {
-        var concreteTypes = assembly.GetTypes().Where(t => t is { IsAbstract: false, IsInterface: false });
+        var concreteTypes = assembly.GetTypes()
+            .Where(t => t is { IsAbstract: false, IsInterface: false, IsGenericTypeDefinition: false });
 
         foreach (var type in concreteTypes)
         {
-            var handlerServices = type.GetInterfaces()
-                .Where(i => i.IsGenericType && HandlerInterfaces.Contains(i.GetGenericTypeDefinition()));
+            foreach (var service in type.GetInterfaces().Where(i => i.IsGenericType))
+            {
+                var definition = service.GetGenericTypeDefinition();
 
-            foreach (var service in handlerServices)
-                services.AddScoped(service, type);
+                if (definition == typeof(IValidator<>))
+                {
+                    services.AddScoped(service, type);
+                }
+                else if (HandlerInterfaces.Contains(definition))
+                {
+                    // The raw handler is registered as itself; the interface resolves to the decorated pipeline.
+                    services.TryAddScoped(type);
+                    services.AddScoped(service, sp => CreatePipeline(sp, service, sp.GetRequiredService(type)));
+                }
+            }
         }
+
+        return services;
+    }
+
+    private static object CreatePipeline(IServiceProvider provider, Type handlerInterface, object inner)
+    {
+        var definition = handlerInterface.GetGenericTypeDefinition();
+        var pipelineDefinition =
+            definition == typeof(ICommandHandler<>) ? typeof(CommandPipeline<>) :
+            definition == typeof(ICommandHandler<,>) ? typeof(CommandPipeline<,>) :
+            typeof(QueryPipeline<,>);
+
+        var pipelineType = pipelineDefinition.MakeGenericType(handlerInterface.GetGenericArguments());
+        return ActivatorUtilities.CreateInstance(provider, pipelineType, inner);
     }
 }

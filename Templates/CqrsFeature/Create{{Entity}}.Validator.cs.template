@@ -1,0 +1,22 @@
+using Monolith.Application.Abstractions.Validation;
+using Monolith.Domain.Results;
+
+namespace Monolith.Application.Features.{{Feature}}.Commands.Create{{Entity}};
+
+/// <summary>Auto-registered and run by the validation behavior before the handler; no wiring needed.</summary>
+public sealed class Create{{Entity}}CommandValidator : IValidator<Create{{Entity}}Command>
+{
+    public const int NameMaxLength = 200;
+
+    public Task<IReadOnlyList<ErrorDetail>> ValidateAsync(Create{{Entity}}Command command, CancellationToken cancellationToken)
+    {
+        List<ErrorDetail> errors = [];
+
+        if (string.IsNullOrWhiteSpace(command.Name))
+            errors.Add(ErrorDetail.Required(nameof(command.Name)));
+        else if (command.Name.Length > NameMaxLength)
+            errors.Add(ErrorDetail.MaxLength(nameof(command.Name), NameMaxLength));
+
+        return Task.FromResult<IReadOnlyList<ErrorDetail>>(errors);
+    }
+}

@@ -12,7 +12,7 @@ public sealed class Create{{Entity}}CommandHandler(IDateTimeProvider clock)
 {
     public Task<Result<Guid>> HandleAsync(Create{{Entity}}Command command, CancellationToken cancellationToken)
     {
-        // 1. Validate/guard (validation pipeline arrives in a later part).
+        // 1. Input is already validated: the pipeline ran Create{{Entity}}CommandValidator (see the .Validator template).
         // 2. Build the aggregate via its factory/constructor; stamp with clock.UtcNow (never DateTime.UtcNow).
         // 3. Persist through a repository/unit-of-work abstraction (added with the persistence part).
         // 4. For payment/critical commands, require an Idempotency-Key (see the idempotency part).

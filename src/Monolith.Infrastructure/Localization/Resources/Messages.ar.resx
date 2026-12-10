@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="general.unexpected" xml:space="preserve"><value>حدث خطأ غير متوقع. يرجى المحاولة مرة أخرى لاحقاً.</value></data>
+  <data name="general.validation" xml:space="preserve"><value>حدث خطأ واحد أو أكثر في التحقق من صحة البيانات.</value></data>
+  <data name="general.not_found" xml:space="preserve"><value>لم يتم العثور على المورد المطلوب.</value></data>
+  <data name="general.conflict" xml:space="preserve"><value>يتعارض الطلب مع الحالة الحالية للمورد.</value></data>
+  <data name="general.unauthorized" xml:space="preserve"><value>المصادقة مطلوبة للوصول إلى هذا المورد.</value></data>
+  <data name="general.forbidden" xml:space="preserve"><value>ليست لديك صلاحية لتنفيذ هذا الإجراء.</value></data>
+  <data name="general.malformed_request" xml:space="preserve"><value>الطلب غير صالح أو مكتوب بصيغة خاطئة.</value></data>
+  <data name="general.method_not_allowed" xml:space="preserve"><value>طريقة HTTP غير مسموح بها لهذا المورد.</value></data>
+  <data name="general.unsupported_media_type" xml:space="preserve"><value>نوع محتوى الطلب غير مدعوم.</value></data>
+  <data name="time.unknown_time_zone" xml:space="preserve"><value>المنطقة الزمنية المحددة غير معروفة.</value></data>
+  <data name="time.invalid_local_time" xml:space="preserve"><value>الوقت المحلي المحدد غير موجود في المنطقة الزمنية المعطاة.</value></data>
+  <data name="validation.required" xml:space="preserve"><value>الحقل '{0}' مطلوب.</value></data>
+  <data name="validation.max_length" xml:space="preserve"><value>يجب ألا يتجاوز '{0}' {1} حرفاً.</value></data>
+</root>

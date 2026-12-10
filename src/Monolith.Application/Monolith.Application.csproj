@@ -5,5 +5,6 @@
   <ItemGroup>
     <!-- Abstractions only: Application registers its handlers but never references a concrete container or vendor SDK. -->
     <PackageReference Include="Microsoft.Extensions.DependencyInjection.Abstractions" />
+    <PackageReference Include="Microsoft.Extensions.Logging.Abstractions" />
   </ItemGroup>
 </Project>

@@ -9,9 +9,26 @@
   <ItemGroup Label="Microsoft.Extensions (aligned with the net10.0 baseline)">
     <PackageVersion Include="Microsoft.Extensions.DependencyInjection.Abstractions" Version="10.0.0" />
     <PackageVersion Include="Microsoft.Extensions.Configuration.Abstractions" Version="10.0.0" />
+    <PackageVersion Include="Microsoft.Extensions.Logging.Abstractions" Version="10.0.0" />
   </ItemGroup>
 
   <ItemGroup Label="ASP.NET Core">
     <PackageVersion Include="Microsoft.AspNetCore.OpenApi" Version="10.0.0" />
+  </ItemGroup>
+
+  <ItemGroup Label="Security pins (transitive)">
+    <!--
+      GHSA-v5pm-xwqc-g5wc / CVE-2026-49451: circular schema $ref can overflow the stack in the OpenAPI reader.
+      Microsoft.AspNetCore.OpenApi 10.0.x depends on Microsoft.OpenApi >= 2.0.0 (vulnerable range 2.0.0 - 2.7.4).
+      Pinned to the patched 2.x line (3.x has breaking changes that Microsoft.AspNetCore.OpenApi 10.x does not target).
+      Remove this pin once Microsoft.AspNetCore.OpenApi ships a dependency floor >= 2.7.5.
+    -->
+    <PackageVersion Include="Microsoft.OpenApi" Version="2.7.5" />
+  </ItemGroup>
+
+  <ItemGroup Label="Testing">
+    <PackageVersion Include="Microsoft.NET.Test.Sdk" Version="17.14.1" />
+    <PackageVersion Include="xunit" Version="2.9.3" />
+    <PackageVersion Include="xunit.runner.visualstudio" Version="3.1.0" />
   </ItemGroup>
 </Project>

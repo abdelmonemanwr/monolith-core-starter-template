@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="general.unexpected" xml:space="preserve"><value>An unexpected error occurred. Please try again later.</value></data>
+  <data name="general.validation" xml:space="preserve"><value>One or more validation errors occurred.</value></data>
+  <data name="general.not_found" xml:space="preserve"><value>The requested resource was not found.</value></data>
+  <data name="general.conflict" xml:space="preserve"><value>The request conflicts with the current state of the resource.</value></data>
+  <data name="general.unauthorized" xml:space="preserve"><value>Authentication is required to access this resource.</value></data>
+  <data name="general.forbidden" xml:space="preserve"><value>You do not have permission to perform this action.</value></data>
+  <data name="general.malformed_request" xml:space="preserve"><value>The request is malformed or invalid.</value></data>
+  <data name="general.method_not_allowed" xml:space="preserve"><value>The HTTP method is not allowed for this resource.</value></data>
+  <data name="general.unsupported_media_type" xml:space="preserve"><value>The request content type is not supported.</value></data>
+  <data name="time.unknown_time_zone" xml:space="preserve"><value>The specified time zone is not recognized.</value></data>
+  <data name="time.invalid_local_time" xml:space="preserve"><value>The specified local time does not exist in the given time zone.</value></data>
+  <data name="validation.required" xml:space="preserve"><value>'{0}' is required.</value></data>
+  <data name="validation.max_length" xml:space="preserve"><value>'{0}' must be at most {1} characters.</value></data>
+</root>

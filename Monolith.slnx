@@ -12,4 +12,7 @@
     <Project Path="src/Monolith.Infrastructure/Monolith.Infrastructure.csproj" />
     <Project Path="src/Monolith.Api/Monolith.Api.csproj" />
   </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/Monolith.UnitTests/Monolith.UnitTests.csproj" />
+  </Folder>
 </Solution>
