@@ -34,4 +34,26 @@ public static class ErrorCodes
         public const string UnknownTimeZone = "time.unknown_time_zone";
         public const string InvalidLocalTime = "time.invalid_local_time";
     }
+
+    public static class Auth
+    {
+        /// <summary>Unknown email and wrong password share this code on purpose (no account enumeration).</summary>
+        public const string InvalidCredentials = "auth.invalid_credentials";
+        public const string InvalidRefreshToken = "auth.invalid_refresh_token";
+        public const string RefreshTokenReused = "auth.refresh_token_reused";
+        public const string UnknownProvider = "auth.unknown_provider";
+        public const string ExternalAuthenticationFailed = "auth.external_authentication_failed";
+        public const string ExternalAccountNotLinked = "auth.external_account_not_linked";
+    }
+
+    public static class Storage
+    {
+        public const string EmptyFile = "storage.empty_file";
+        public const string FileTooLarge = "storage.file_too_large";
+        public const string ExtensionNotAllowed = "storage.extension_not_allowed";
+        public const string ContentTypeMismatch = "storage.content_type_mismatch";
+        public const string ContentMismatch = "storage.content_mismatch";
+        public const string FileNotFound = "storage.file_not_found";
+        public const string InvalidPath = "storage.invalid_path";
+    }
 }

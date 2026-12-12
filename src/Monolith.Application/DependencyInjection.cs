@@ -4,6 +4,8 @@ using Microsoft.Extensions.DependencyInjection.Extensions;
 using Monolith.Application.Abstractions.Messaging;
 using Monolith.Application.Abstractions.Validation;
 using Monolith.Application.Common.Behaviors;
+using Monolith.Application.Features.Auth;
+using Monolith.Application.Features.Media;
 
 namespace Monolith.Application;
 
@@ -31,6 +33,10 @@ public static class DependencyInjection
     {
         foreach (var behavior in PipelineBehaviors)
             services.AddScoped(typeof(IPipelineBehavior<,>), behavior);
+
+        // Scoped: depends on the (future) per-request user/token stores. The policy only reads options, so a singleton is enough.
+        services.AddScoped<AuthSessionService>();
+        services.AddSingleton<MediaUploadPolicy>();
 
         return services.AddCqrsFromAssembly(typeof(DependencyInjection).Assembly);
     }

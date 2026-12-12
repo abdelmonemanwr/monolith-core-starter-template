@@ -17,4 +17,17 @@
   <data name="time.invalid_local_time" xml:space="preserve"><value>The specified local time does not exist in the given time zone.</value></data>
   <data name="validation.required" xml:space="preserve"><value>'{0}' is required.</value></data>
   <data name="validation.max_length" xml:space="preserve"><value>'{0}' must be at most {1} characters.</value></data>
+  <data name="auth.invalid_credentials" xml:space="preserve"><value>Invalid email or password.</value></data>
+  <data name="auth.invalid_refresh_token" xml:space="preserve"><value>The refresh token is invalid or has expired.</value></data>
+  <data name="auth.refresh_token_reused" xml:space="preserve"><value>The refresh token was already used. The session has been revoked; sign in again.</value></data>
+  <data name="auth.unknown_provider" xml:space="preserve"><value>The external sign-in provider is not supported.</value></data>
+  <data name="auth.external_authentication_failed" xml:space="preserve"><value>External authentication failed.</value></data>
+  <data name="auth.external_account_not_linked" xml:space="preserve"><value>No local account is linked to this external identity.</value></data>
+  <data name="storage.empty_file" xml:space="preserve"><value>The uploaded file is empty.</value></data>
+  <data name="storage.file_too_large" xml:space="preserve"><value>The uploaded file exceeds the maximum allowed size.</value></data>
+  <data name="storage.extension_not_allowed" xml:space="preserve"><value>This file type is not allowed.</value></data>
+  <data name="storage.content_type_mismatch" xml:space="preserve"><value>The declared content type does not match the file extension.</value></data>
+  <data name="storage.content_mismatch" xml:space="preserve"><value>The file content does not match its declared type.</value></data>
+  <data name="storage.file_not_found" xml:space="preserve"><value>The requested file was not found.</value></data>
+  <data name="storage.invalid_path" xml:space="preserve"><value>The file path is invalid.</value></data>
 </root>

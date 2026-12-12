@@ -6,5 +6,7 @@
     <!-- Abstractions only: Application registers its handlers but never references a concrete container or vendor SDK. -->
     <PackageReference Include="Microsoft.Extensions.DependencyInjection.Abstractions" />
     <PackageReference Include="Microsoft.Extensions.Logging.Abstractions" />
+    <!-- IOptions<T> for settings classes that live in Application (Jwt/RefreshToken/Storage). -->
+    <PackageReference Include="Microsoft.Extensions.Options" />
   </ItemGroup>
 </Project>

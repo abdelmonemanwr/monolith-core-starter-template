@@ -6,3 +6,5 @@ obj/
 *.suo
 appsettings.*.local.json
 secrets.json
+# Uploaded media (Storage:Local:RootPath default)
+src/Monolith.Api/storage/

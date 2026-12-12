@@ -1,3 +1,5 @@
+using Monolith.Domain.Constants;
+
 namespace Monolith.Api.Constants;
 
 public static class HttpContextItemKeys
@@ -7,11 +9,11 @@ public static class HttpContextItemKeys
 
 public static class ClaimNames
 {
-    /// <summary>JWT subject; the user id once authentication lands (Part 3).</summary>
-    public const string Subject = "sub";
+    /// <summary>JWT subject; the user id. Aliases the shared constant so issuer and reader cannot drift.</summary>
+    public const string Subject = AppClaimTypes.Subject;
 
     /// <summary>Hook for multi-tenant setups; unused by the single-tenant template.</summary>
-    public const string TenantId = "tenant_id";
+    public const string TenantId = AppClaimTypes.TenantId;
 }
 
 public static class ConfigurationSections
