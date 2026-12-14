@@ -7,4 +7,6 @@ public static class LogProperties
     public const string TraceId = "TraceId";
     public const string UserId = "UserId";
     public const string TenantId = "TenantId";
+    public const string JobId = "JobId";
+    public const string JobName = "JobName";
 }

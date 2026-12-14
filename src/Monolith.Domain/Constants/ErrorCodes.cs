@@ -56,4 +56,21 @@ public static class ErrorCodes
         public const string FileNotFound = "storage.file_not_found";
         public const string InvalidPath = "storage.invalid_path";
     }
+
+    public static class Idempotency
+    {
+        public const string KeyRequired = "idempotency.key_required";
+        public const string KeyInvalid = "idempotency.key_invalid";
+        public const string PayloadMismatch = "idempotency.payload_mismatch";
+        public const string RequestInProgress = "idempotency.request_in_progress";
+    }
+
+    public static class Payment
+    {
+        public const string InvalidAmount = "payment.invalid_amount";
+        public const string InvalidCurrency = "payment.invalid_currency";
+        public const string InvalidStatusTransition = "payment.invalid_status_transition";
+        public const string GatewayRejected = "payment.gateway_rejected";
+        public const string GatewayUnavailable = "payment.gateway_unavailable";
+    }
 }

@@ -7,7 +7,9 @@ using Monolith.Application.Abstractions.Storage;
 using Monolith.Application.Abstractions.Time;
 using Monolith.Application.Common.Constants;
 using Monolith.Application.Common.Settings;
+using Monolith.Infrastructure.Jobs;
 using Monolith.Infrastructure.Localization;
+using Monolith.Infrastructure.Persistence;
 using Monolith.Infrastructure.Security;
 using Monolith.Infrastructure.Storage;
 using Monolith.Infrastructure.Time;
@@ -29,9 +31,14 @@ public static class DependencyInjection
         services.TryAddSingleton<IMessageLocalizer, ResourceMessageLocalizer>();
 
         AddSettings(services, configuration);
+
+        // Before AddSecurity: the SQL provider registers EF stores that the TryAdd placeholders below must not replace.
+        services.AddPersistence(configuration);
         AddSecurity(services);
 
         services.TryAddSingleton<IFileStorageService, LocalFileStorageService>();
+
+        services.AddBackgroundJobs(configuration);
 
         return services;
     }

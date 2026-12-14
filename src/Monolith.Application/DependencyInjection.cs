@@ -20,13 +20,14 @@ public static class DependencyInjection
 
     /// <summary>
     /// Pipeline order = registration order, first is outermost:
-    /// telemetry (times everything) -> logging -> validation -> [idempotency, Part 4 slots in here] -> handler.
+    /// telemetry (times everything) -> logging -> validation -> idempotency (opt-in via IIdempotentCommand) -> handler.
     /// </summary>
     private static readonly Type[] PipelineBehaviors =
     [
         typeof(TelemetryBehavior<,>),
         typeof(LoggingBehavior<,>),
-        typeof(ValidationBehavior<,>)
+        typeof(ValidationBehavior<,>),
+        typeof(IdempotencyBehavior<,>)
     ];
 
     public static IServiceCollection AddApplication(this IServiceCollection services)

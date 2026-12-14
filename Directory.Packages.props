@@ -6,15 +6,21 @@
     <CentralPackageTransitivePinningEnabled>true</CentralPackageTransitivePinningEnabled>
   </PropertyGroup>
 
-  <ItemGroup Label="Microsoft.Extensions (aligned with the net10.0 baseline)">
-    <PackageVersion Include="Microsoft.Extensions.DependencyInjection.Abstractions" Version="10.0.0" />
-    <PackageVersion Include="Microsoft.Extensions.Logging.Abstractions" Version="10.0.0" />
-    <PackageVersion Include="Microsoft.Extensions.Options" Version="10.0.0" />
+  <ItemGroup Label="Microsoft.Extensions (aligned with EF Core below: EF 10.0.n requires Microsoft.Extensions.* >= 10.0.n, and a lower pin here would be a downgrade error)">
+    <PackageVersion Include="Microsoft.Extensions.DependencyInjection.Abstractions" Version="10.0.13" />
+    <PackageVersion Include="Microsoft.Extensions.Logging.Abstractions" Version="10.0.13" />
+    <PackageVersion Include="Microsoft.Extensions.Options" Version="10.0.13" />
   </ItemGroup>
 
   <ItemGroup Label="ASP.NET Core">
     <PackageVersion Include="Microsoft.AspNetCore.OpenApi" Version="10.0.0" />
     <PackageVersion Include="Microsoft.AspNetCore.Authentication.JwtBearer" Version="10.0.0" />
+  </ItemGroup>
+
+  <ItemGroup Label="Persistence (EF Core: keep every Microsoft.EntityFrameworkCore.* on the SAME version; dotnet-ef in .config/dotnet-tools.json too)">
+    <PackageVersion Include="Microsoft.EntityFrameworkCore.SqlServer" Version="10.0.13" />
+    <PackageVersion Include="Microsoft.EntityFrameworkCore.Design" Version="10.0.13" />
+    <PackageVersion Include="Microsoft.EntityFrameworkCore.Sqlite" Version="10.0.13" />
   </ItemGroup>
 
   <ItemGroup Label="Security pins (transitive)">
@@ -25,6 +31,22 @@
       Remove this pin once Microsoft.AspNetCore.OpenApi ships a dependency floor >= 2.7.5.
     -->
     <PackageVersion Include="Microsoft.OpenApi" Version="2.7.5" />
+
+    <!--
+      GHSA-2fmv-rv2c-59x7 (CVE-2026-70162) and GHSA-846f-f764-76mx: Microsoft.Data.SqlClient (via EF Core SqlServer) brings
+      System.Security.Cryptography.Pkcs 9.0.4. Patched on the 10.0 line in 10.0.13 (the 9.0 line needs 9.0.21).
+      Remove once Microsoft.Data.SqlClient's own floor is >= the patched version.
+    -->
+    <PackageVersion Include="System.Security.Cryptography.Pkcs" Version="10.0.13" />
+
+    <!--
+      GHSA-2m69-gcr7-jv3q (CVE-2025-6965): the native SQLite inside SQLitePCLRaw.lib.e_sqlite3 <= 2.1.11 (SQLite < 3.50.2).
+      Microsoft.EntityFrameworkCore.Sqlite (test project only) still asks for 2.1.11, so both the bundle and the native
+      lib are lifted to the patched 2.1.x line. Stays on 2.x on purpose: SQLitePCLRaw 3.x renames the native package and
+      is a separate, breaking move. Remove once Microsoft.Data.Sqlite's own floor is > 2.1.11.
+    -->
+    <PackageVersion Include="SQLitePCLRaw.bundle_e_sqlite3" Version="2.1.14" />
+    <PackageVersion Include="SQLitePCLRaw.lib.e_sqlite3" Version="2.1.14" />
   </ItemGroup>
 
   <ItemGroup Label="Testing">

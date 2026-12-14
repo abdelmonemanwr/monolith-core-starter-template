@@ -10,6 +10,8 @@ using Monolith.Api.Errors;
 using Monolith.Api.Options;
 using Monolith.Api.Serialization;
 using Monolith.Application.Abstractions.Context;
+using Monolith.Application.Abstractions.Idempotency;
+using Monolith.Infrastructure.Persistence;
 
 namespace Monolith.Api.Extensions;
 
@@ -20,6 +22,7 @@ public static class ServiceCollectionExtensions
     {
         services.AddHttpContextAccessor();
         services.AddScoped<IRequestContext, HttpRequestContext>();
+        services.AddScoped<IIdempotencyContext, HttpIdempotencyContext>();
 
         // Stateless and built only from singletons (clock, localizer), so one shared instance serves middleware and controllers.
         services.AddSingleton<ApiResponseFactory>();
@@ -65,7 +68,8 @@ public static class ServiceCollectionExtensions
         // Liveness = "process is up" (no dependencies, or a restart loop would follow a DB blip).
         // Readiness = dependencies; later parts add their checks with HealthTags.Ready.
         services.AddHealthChecks()
-            .AddCheck("self", () => HealthCheckResult.Healthy(), tags: [HealthTags.Live]);
+            .AddCheck("self", () => HealthCheckResult.Healthy(), tags: [HealthTags.Live])
+            .AddPersistenceHealthCheck(HealthTags.Ready);
 
         services.AddOpenApi();
 
