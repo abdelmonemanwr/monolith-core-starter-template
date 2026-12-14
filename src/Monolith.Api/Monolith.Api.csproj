@@ -9,6 +9,7 @@
     <ProjectReference Include="..\Monolith.Infrastructure\Monolith.Infrastructure.csproj" />
   </ItemGroup>
   <ItemGroup>
+    <PackageReference Include="Scalar.AspNetCore" />
     <PackageReference Include="Microsoft.AspNetCore.OpenApi" />
     <PackageReference Include="Microsoft.AspNetCore.Authentication.JwtBearer" />
     <!-- Design-time only (dotnet ef uses the Api as startup project); never flows to consumers or the published output. -->

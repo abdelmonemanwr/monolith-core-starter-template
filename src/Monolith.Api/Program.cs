@@ -1,6 +1,7 @@
 using Monolith.Api.Extensions;
 using Monolith.Application;
 using Monolith.Infrastructure;
+using Scalar.AspNetCore;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -16,6 +17,11 @@ var app = builder.Build();
 
 // Pipeline order is documented on UseApiPipeline.
 app.UseApiPipeline();
+
+if (app.Environment.IsDevelopment())
+{
+    app.MapScalarApiReference().AllowAnonymous();
+}
 
 app.Run();
 
